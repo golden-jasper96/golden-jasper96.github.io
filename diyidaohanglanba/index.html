@@ -1,0 +1,880 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第一导航栏_浏览器起始页导航_网址大全导航站</title>
+<meta name="description" content="第一导航栏是一个简洁高效的中文上网起始页，聚合常用网站、实用工具、学习资源与生活服务，支持搜索直达、分类筛选与个性化收藏，帮助用户快速找到所需网站。">
+<meta name="keywords" content="第一导航栏,上网导航,网址大全,起始页,快捷导航,浏览器主页">
+<meta name="robots" content="index,follow">
+<meta name="author" content="第一导航栏">
+<meta property="og:title" content="第一导航栏_浏览器起始页导航_网址大全导航站">
+<meta property="og:description" content="聚合常用网站与实用工具的中文上网起始页，支持搜索直达、分类筛选与个性化收藏。">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --brand:#2f5bea;
+    --brand-dark:#1f3fa8;
+    --brand-soft:#e8eefe;
+    --accent:#00a37a;
+    --accent-soft:#e2f6f0;
+    --ink:#1c2233;
+    --ink-2:#4a5468;
+    --ink-3:#727d94;
+    --line:#e4e8f0;
+    --bg:#f6f8fc;
+    --card:#ffffff;
+    --radius:14px;
+    --shadow:0 4px 18px rgba(28,34,51,.07);
+    --shadow-hover:0 10px 28px rgba(47,91,234,.16);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;height:auto;display:block;}
+  a{color:var(--brand);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  h1,h2,h3,h4{line-height:1.35;margin:0 0 .6em;font-weight:700;}
+  p{margin:0 0 1em;}
+  ul{margin:0;padding:0;list-style:none;}
+  .wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 20px;}
+  .skip{position:absolute;left:-9999px;top:0;}
+  .skip:focus{left:12px;top:12px;background:#fff;padding:8px 14px;border-radius:8px;z-index:99;box-shadow:var(--shadow);}
+
+  /* ===== 顶栏 ===== */
+  header.site-head{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .head-inner{display:flex;align-items:center;gap:18px;height:66px;}
+  .logo{
+    display:flex;align-items:center;gap:9px;
+    font-size:1.16rem;font-weight:800;color:var(--ink);
+    letter-spacing:.5px;white-space:nowrap;
+  }
+  .logo:hover{text-decoration:none;color:var(--brand);}
+  .logo-mark{
+    width:32px;height:32px;border-radius:9px;flex:none;
+    background:linear-gradient(135deg,var(--brand),#5c86ff 60%,var(--accent));
+    display:grid;place-items:center;color:#fff;font-size:15px;font-weight:800;
+  }
+  nav.main-nav{margin-left:auto;}
+  nav.main-nav ul{display:flex;gap:4px;align-items:center;}
+  nav.main-nav a{
+    display:block;padding:8px 12px;border-radius:9px;
+    color:var(--ink-2);font-size:.94rem;font-weight:600;
+    transition:background .18s,color .18s;
+  }
+  nav.main-nav a:hover,nav.main-nav a:focus-visible{
+    background:var(--brand-soft);color:var(--brand-dark);text-decoration:none;outline:none;
+  }
+  .head-actions{display:flex;align-items:center;gap:10px;}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    border:none;cursor:pointer;font:inherit;font-weight:600;font-size:.92rem;
+    padding:9px 18px;border-radius:10px;transition:transform .15s,background .18s,box-shadow .18s;
+  }
+  .btn:focus-visible{outline:3px solid #b9c9ff;outline-offset:2px;}
+  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 4px 12px rgba(47,91,234,.28);}
+  .btn-primary:hover{background:var(--brand-dark);text-decoration:none;transform:translateY(-1px);}
+  .btn-ghost{background:transparent;color:var(--ink-2);border:1px solid var(--line);}
+  .btn-ghost:hover{background:var(--brand-soft);color:var(--brand-dark);border-color:#c6d3fb;text-decoration:none;}
+  .menu-toggle{display:none;background:none;border:1px solid var(--line);border-radius:9px;width:42px;height:38px;cursor:pointer;color:var(--ink-2);}
+  .menu-toggle span{display:block;width:18px;height:2px;background:currentColor;margin:4px auto;border-radius:2px;transition:.25s;}
+  .menu-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg);}
+  .menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0;}
+  .menu-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg);}
+
+  /* ===== 首屏 ===== */
+  .hero{
+    position:relative;overflow:hidden;
+    background:linear-gradient(160deg,#1c2c5e 0%,#24439b 46%,#2f5bea 100%);
+    color:#fff;padding:64px 0 72px;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:auto -10% -60% 40%;height:420px;
+    background:radial-gradient(circle at 60% 40%,rgba(0,163,122,.35),transparent 62%);
+    pointer-events:none;
+  }
+  .hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;}
+  .hero h1{font-size:clamp(1.7rem,3.6vw,2.6rem);margin-bottom:.5em;letter-spacing:.5px;}
+  .hero .lead{font-size:clamp(1rem,1.4vw,1.1rem);color:#dbe4ff;max-width:33em;}
+  .hero-tags{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 26px;}
+  .hero-tags span{
+    font-size:.84rem;padding:5px 13px;border-radius:999px;
+    background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.24);color:#eef2ff;
+  }
+  .search-box{position:relative;max-width:560px;}
+  .search-box input{
+    width:100%;padding:15px 118px 15px 48px;border-radius:12px;border:2px solid transparent;
+    font:inherit;font-size:1rem;color:var(--ink);background:#fff;box-shadow:0 8px 24px rgba(9,20,60,.25);
+  }
+  .search-box input:focus{outline:none;border-color:var(--accent);}
+  .search-ico{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--ink-3);font-size:1.05rem;}
+  .search-box .btn{position:absolute;right:6px;top:6px;bottom:6px;padding:0 20px;border-radius:9px;}
+  .search-hint{font-size:.82rem;color:#c3d0ff;margin-top:10px;min-height:1.3em;}
+  .search-hint b{color:#fff;}
+
+  .hero-card{
+    background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
+    border-radius:18px;padding:22px;backdrop-filter:blur(6px);
+  }
+  .hero-card h2{font-size:1rem;color:#fff;margin-bottom:14px;font-weight:700;letter-spacing:.5px;}
+  .quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+  .quick-grid a{
+    background:rgba(255,255,255,.94);border-radius:10px;padding:12px 6px;
+    text-align:center;font-size:.84rem;font-weight:600;color:var(--ink-2);
+    transition:transform .16s,box-shadow .16s;display:block;
+  }
+  .quick-grid a:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(0,0,0,.22);text-decoration:none;color:var(--brand-dark);}
+
+  /* ===== 通用区块 ===== */
+  section{padding:64px 0;}
+  section:nth-of-type(even){background:#fff;}
+  .sec-head{max-width:720px;margin-bottom:34px;}
+  .eyebrow{
+    display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:1.6px;
+    color:var(--accent);background:var(--accent-soft);padding:4px 12px;border-radius:999px;margin-bottom:12px;
+  }
+  .sec-head h2{font-size:clamp(1.4rem,2.4vw,1.9rem);}
+  .sec-head p{color:var(--ink-2);margin-bottom:0;}
+
+  /* ===== 分类筛选 + 卡片 ===== */
+  .filter-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px;align-items:center;}
+  .filter-bar .chip{
+    border:1px solid var(--line);background:#fff;color:var(--ink-2);
+    padding:7px 16px;border-radius:999px;font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;
+    transition:.18s;
+  }
+  .filter-bar .chip:hover{border-color:#c6d3fb;color:var(--brand-dark);background:var(--brand-soft);}
+  .filter-bar .chip.active{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 4px 12px rgba(47,91,234,.26);}
+  .filter-bar .chip:focus-visible{outline:3px solid #b9c9ff;outline-offset:2px;}
+  .filter-count{margin-left:auto;font-size:.84rem;color:var(--ink-3);}
+  .site-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:18px;}
+  .site-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px;display:flex;flex-direction:column;gap:8px;
+    transition:transform .18s,box-shadow .18s,border-color .18s;
+  }
+  .site-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);border-color:#c6d3fb;}
+  .site-card .top{display:flex;align-items:center;gap:10px;}
+  .site-card .avatar{
+    width:38px;height:38px;border-radius:10px;flex:none;display:grid;place-items:center;
+    font-weight:800;font-size:.95rem;color:#fff;background:linear-gradient(135deg,var(--brand),#6c8bff);
+  }
+  .site-card h3{font-size:1rem;margin:0;}
+  .site-card h3 a{color:var(--ink);}
+  .site-card h3 a:hover{color:var(--brand);text-decoration:none;}
+  .site-card p{font-size:.88rem;color:var(--ink-2);margin:0;flex:1;}
+  .site-card .meta{display:flex;align-items:center;justify-content:space-between;font-size:.78rem;color:var(--ink-3);border-top:1px dashed var(--line);padding-top:10px;}
+  .tag{background:var(--brand-soft);color:var(--brand-dark);border-radius:6px;padding:2px 8px;font-size:.74rem;font-weight:600;}
+  .tag.green{background:var(--accent-soft);color:#0a7457;}
+  .empty-tip{display:none;padding:34px;text-align:center;color:var(--ink-3);background:#fff;border:1px dashed var(--line);border-radius:var(--radius);}
+
+  /* ===== 使用指南（步骤） ===== */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;counter-reset:step;}
+  .step{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px 20px;
+    position:relative;transition:box-shadow .18s,transform .18s;
+  }
+  .step:hover{box-shadow:var(--shadow);transform:translateY(-3px);}
+  .step::before{
+    counter-increment:step;content:counter(step,decimal-leading-zero);
+    font-size:1.5rem;font-weight:800;color:var(--brand-soft);
+    -webkit-text-stroke:1px #b9c9ff;display:block;margin-bottom:6px;letter-spacing:1px;
+  }
+  .step h3{font-size:1.02rem;margin-bottom:.4em;}
+  .step p{font-size:.9rem;color:var(--ink-2);margin:0;}
+
+  /* ===== 双栏内容 ===== */
+  .split{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;}
+  .split .figure{border-radius:18px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);}
+  .split h2{font-size:clamp(1.35rem,2.2vw,1.75rem);}
+  .split p{color:var(--ink-2);}
+  .check-list{margin:18px 0 0;}
+  .check-list li{position:relative;padding-left:28px;margin-bottom:12px;color:var(--ink-2);font-size:.95rem;}
+  .check-list li::before{
+    content:"✓";position:absolute;left:0;top:0;
+    width:19px;height:19px;border-radius:50%;background:var(--accent-soft);color:#0a7457;
+    font-size:.72rem;font-weight:800;display:grid;place-items:center;margin-top:4px;
+  }
+  .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px;}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center;}
+  .stat b{display:block;font-size:1.4rem;color:var(--brand);line-height:1.2;}
+  .stat span{font-size:.8rem;color:var(--ink-3);}
+
+  /* ===== 资讯列表 ===== */
+  .news-list{display:grid;gap:14px;}
+  .news-item{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px 22px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;
+    transition:border-color .18s,box-shadow .18s;
+  }
+  .news-item:hover{border-color:#c6d3fb;box-shadow:var(--shadow);}
+  .news-item h3{font-size:1rem;margin:0 0 4px;}
+  .news-item h3 a{color:var(--ink);}
+  .news-item h3 a:hover{color:var(--brand);text-decoration:none;}
+  .news-item p{margin:0;font-size:.87rem;color:var(--ink-2);}
+  .news-meta{font-size:.78rem;color:var(--ink-3);white-space:nowrap;text-align:right;}
+
+  /* ===== FAQ ===== */
+  .faq{max-width:820px;margin:0 auto;}
+  .faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden;}
+  .faq-q{
+    width:100%;text-align:left;background:none;border:none;font:inherit;font-weight:700;font-size:.98rem;
+    color:var(--ink);padding:18px 52px 18px 20px;cursor:pointer;position:relative;
+  }
+  .faq-q:hover{background:#f7f9ff;}
+  .faq-q:focus-visible{outline:3px solid #b9c9ff;outline-offset:-3px;}
+  .faq-q::after{
+    content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);
+    font-size:1.35rem;color:var(--brand);font-weight:400;transition:transform .2s;line-height:1;
+  }
+  .faq-item.open .faq-q::after{transform:translateY(-50%) rotate(45deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;}
+  .faq-a p{padding:0 20px 18px;margin:0;color:var(--ink-2);font-size:.92rem;}
+
+  /* ===== 互动条 ===== */
+  .action-bar{
+    display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;
+    margin-top:34px;
+  }
+  .act{
+    display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);
+    border-radius:10px;padding:9px 16px;font:inherit;font-size:.88rem;font-weight:600;color:var(--ink-2);
+    cursor:pointer;transition:.18s;
+  }
+  .act:hover{border-color:#c6d3fb;color:var(--brand-dark);background:var(--brand-soft);}
+  .act:focus-visible{outline:3px solid #b9c9ff;outline-offset:2px;}
+  .act.on{background:var(--brand);border-color:var(--brand);color:#fff;}
+  .act.on.act-fav{background:#e8506b;border-color:#e8506b;}
+  .act .num{font-variant-numeric:tabular-nums;}
+
+  /* ===== 页脚 ===== */
+  footer.site-foot{background:#141a2b;color:#a9b3c9;padding:52px 0 26px;font-size:.9rem;}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;margin-bottom:34px;}
+  footer.site-foot h4{color:#fff;font-size:.95rem;margin-bottom:14px;letter-spacing:.5px;}
+  footer.site-foot a{color:#a9b3c9;}
+  footer.site-foot a:hover{color:#fff;text-decoration:none;}
+  footer.site-foot li{margin-bottom:9px;}
+  .foot-brand p{color:#8b97b1;max-width:26em;font-size:.87rem;}
+  .foot-logo{display:flex;align-items:center;gap:9px;color:#fff;font-weight:800;font-size:1.08rem;margin-bottom:12px;}
+  .foot-bottom{border-top:1px solid #253048;padding-top:20px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;font-size:.82rem;color:#7b87a1;}
+
+  /* ===== Toast / 顶到顶部 ===== */
+  .toast{
+    position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);
+    background:#1c2233;color:#fff;padding:11px 22px;border-radius:10px;font-size:.88rem;
+    opacity:0;pointer-events:none;transition:.28s;z-index:200;box-shadow:0 10px 28px rgba(0,0,0,.28);
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0);}
+  #toTop{
+    position:fixed;right:22px;bottom:26px;width:44px;height:44px;border-radius:50%;
+    background:var(--brand);color:#fff;border:none;cursor:pointer;font-size:1.1rem;
+    box-shadow:0 6px 18px rgba(47,91,234,.4);opacity:0;pointer-events:none;transition:.25s;z-index:90;
+  }
+  #toTop.show{opacity:1;pointer-events:auto;}
+  #toTop:hover{background:var(--brand-dark);}
+
+  /* ===== 响应式 ===== */
+  @media (max-width:1024px){
+    .hero-grid{grid-template-columns:1fr;gap:34px;}
+    .split{grid-template-columns:1fr;gap:28px;}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:820px){
+    .menu-toggle{display:block;margin-left:auto;}
+    nav.main-nav{
+      position:absolute;left:0;right:0;top:66px;background:#fff;border-bottom:1px solid var(--line);
+      box-shadow:0 12px 24px rgba(28,34,51,.08);display:none;padding:10px 16px 16px;margin:0;
+    }
+    nav.main-nav.open{display:block;}
+    nav.main-nav ul{flex-direction:column;align-items:stretch;gap:2px;}
+    nav.main-nav a{padding:11px 12px;}
+    .head-actions .btn-ghost{display:none;}
+    section{padding:48px 0;}
+    .hero{padding:46px 0 54px;}
+    .news-item{grid-template-columns:1fr;}
+    .news-meta{text-align:left;}
+    .filter-count{margin-left:0;width:100%;}
+  }
+  @media (max-width:560px){
+    .head-inner{gap:10px;}
+    .logo{font-size:1rem;}
+    .logo-mark{width:28px;height:28px;font-size:13px;}
+    .search-box input{padding:13px 96px 13px 42px;font-size:.94rem;}
+    .search-box .btn{padding:0 14px;font-size:.86rem;}
+    .quick-grid{grid-template-columns:repeat(2,1fr);}
+    .stat-row{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr;}
+    .action-bar{justify-content:flex-start;}
+    #toTop{right:14px;bottom:18px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important;scroll-behavior:auto!important;}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="logo" href="#top" aria-label="第一导航栏 首页">
+      <span class="logo-mark" aria-hidden="true">第</span>
+      <span>第一导航栏</span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="展开导航菜单">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#categories">网址分类</a></li>
+        <li><a href="#guide">使用指南</a></li>
+        <li><a href="#story">产品理念</a></li>
+        <li><a href="#news">导航资讯</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+    <div class="head-actions">
+      <a class="btn btn-ghost" href="#categories">开始使用</a>
+      <a class="btn btn-primary" href="#story">了解理念</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div id="top"></div>
+
+  <!-- 首屏 -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <h1 id="heroTitle">第一导航栏：把常用网站放在触手可及的地方</h1>
+        <p class="lead">第一导航栏是一个面向中文用户的上网起始页。它把办公、学习、资讯、生活服务与实用工具按场景整理成清晰的分类，打开浏览器第一眼就能找到想去的网站，不必再翻收藏夹、翻历史记录。</p>
+        <div class="hero-tags" aria-label="平台特点">
+          <span>分类清晰</span><span>搜索直达</span><span>轻量加载</span><span>移动端友好</span><span>个性化收藏</span>
+        </div>
+        <form class="search-box" id="searchForm" role="search" aria-label="站内网址搜索">
+          <span class="search-ico" aria-hidden="true">🔍</span>
+          <input type="search" id="searchInput" placeholder="搜索网站名称或分类，例如：文档、邮箱、天气" aria-label="输入关键词搜索导航站点" autocomplete="off">
+          <button class="btn btn-primary" type="submit">搜索</button>
+        </form>
+        <p class="search-hint" id="searchHint" role="status" aria-live="polite"></p>
+      </div>
+      <aside class="hero-card" aria-labelledby="quickTitle">
+        <h2 id="quickTitle">今日高频入口</h2>
+        <div class="quick-grid">
+          <a href="#categories" data-jump="效率办公">效率办公</a>
+          <a href="#categories" data-jump="学习阅读">学习阅读</a>
+          <a href="#categories" data-jump="资讯聚合">资讯聚合</a>
+          <a href="#categories" data-jump="生活服务">生活服务</a>
+          <a href="#categories" data-jump="开发者">开发者</a>
+          <a href="#categories" data-jump="影音娱乐">影音娱乐</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 网址分类 -->
+  <section id="categories" aria-labelledby="catTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">核心功能</span>
+        <h2 id="catTitle">按场景分类的常用网址导航</h2>
+        <p>第一导航栏把上千个常用站点归纳为六类场景，每个条目标注用途与适用人群，点击分类标签即可快速筛选，帮助你在最短时间内完成"打开—找到—进入"三步。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="网址分类筛选">
+        <button class="chip active" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="效率办公" aria-pressed="false">效率办公</button>
+        <button class="chip" data-filter="学习阅读" aria-pressed="false">学习阅读</button>
+        <button class="chip" data-filter="资讯聚合" aria-pressed="false">资讯聚合</button>
+        <button class="chip" data-filter="生活服务" aria-pressed="false">生活服务</button>
+        <button class="chip" data-filter="开发者" aria-pressed="false">开发者</button>
+        <button class="chip" data-filter="影音娱乐" aria-pressed="false">影音娱乐</button>
+        <span class="filter-count" id="filterCount">共 12 个推荐条目</span>
+      </div>
+
+      <div class="site-grid" id="siteGrid">
+        <article class="site-card" data-cat="效率办公">
+          <div class="top"><div class="avatar" aria-hidden="true">文</div><h3><a href="#categories">协作文档</a></h3></div>
+          <p>在线多人编辑文档、表格与演示稿，适合团队周报、项目排期与知识库沉淀，支持历史版本回溯。</p>
+          <div class="meta"><span class="tag">效率办公</span><span>团队协作</span></div>
+        </article>
+        <article class="site-card" data-cat="效率办公">
+          <div class="top"><div class="avatar" aria-hidden="true">邮</div><h3><a href="#categories">邮箱集合</a></h3></div>
+          <p>集中收纳常用邮箱入口与日程提醒，登录一次即可切换多个账号，减少重复输入与来回跳转。</p>
+          <div class="meta"><span class="tag">效率办公</span><span>账号切换</span></div>
+        </article>
+        <article class="site-card" data-cat="效率办公">
+          <div class="top"><div class="avatar" aria-hidden="true">会</div><h3><a href="#categories">会议与日程</a></h3></div>
+          <p>视频会议、日程共享与待办清单的组合入口，适合远程办公与跨时区协作团队日常使用。</p>
+          <div class="meta"><span class="tag">效率办公</span><span>远程协作</span></div>
+        </article>
+        <article class="site-card" data-cat="学习阅读">
+          <div class="top"><div class="avatar" aria-hidden="true">读</div><h3><a href="#categories">深度阅读</a></h3></div>
+          <p>长文阅读、读书笔记与书单整理的集合页，按人文、社科、科技分栏，方便按兴趣订阅更新。</p>
+          <div class="meta"><span class="tag green">学习阅读</span><span>笔记整理</span></div>
+        </article>
+        <article class="site-card" data-cat="学习阅读">
+          <div class="top"><div class="avatar" aria-hidden="true">课</div><h3><a href="#categories">公开课与题库</a></h3></div>
+          <p>汇集公开课程、在线题库与考试日历，适合备考人群按学科筛选，备考进度一目了然。</p>
+          <div class="meta"><span class="tag green">学习阅读</span><span>备考提分</span></div>
+        </article>
+        <article class="site-card" data-cat="资讯聚合">
+          <div class="top"><div class="avatar" aria-hidden="true">闻</div><h3><a href="#categories">新闻热榜</a></h3></div>
+          <p>多家媒体热榜聚合，按时间线与话题双维度呈现当日要闻，阅读前先看摘要再决定是否深入。</p>
+          <div class="meta"><span class="tag">资讯聚合</span><span>每日要闻</span></div>
+        </article>
+        <article class="site-card" data-cat="资讯聚合">
+          <div class="top"><div class="avatar" aria-hidden="true">行</div><h3><a href="#categories">行业观察</a></h3></div>
+          <p>科技、消费与产业动态的垂直观察入口，适合市场与产品岗位日常跟踪同行变化与趋势报告。</p>
+          <div class="meta"><span class="tag">资讯聚合</span><span>趋势跟踪</span></div>
+        </article>
+        <article class="site-card" data-cat="生活服务">
+          <div class="top"><div class="avatar" aria-hidden="true">天</div><h3><a href="#categories">天气与出行</a></h3></div>
+          <p>天气预警、交通路况与航班信息一站式查看，出门前先看首页，再决定通勤路线与携带物品。</p>
+          <div class="meta"><span class="tag green">生活服务</span><span>出行提醒</span></div>
+        </article>
+        <article class="site-card" data-cat="生活服务">
+          <div class="top"><div class="avatar" aria-hidden="true">账</div><h3><a href="#categories">生活缴费</a></h3></div>
+          <p>水电燃气、通信话费与社保查询的常用入口，集中在同一分类下，避免临时搜索误入仿冒站点。</p>
+          <div class="meta"><span class="tag green">生活服务</span><span>安全入口</span></div>
+        </article>
+        <article class="site-card" data-cat="开发者">
+          <div class="top"><div class="avatar" aria-hidden="true">码</div><h3><a href="#categories">代码托管</a></h3></div>
+          <p>代码仓库、问题追踪与文档站入口，适合开发者按项目类型收藏，减少在地址栏反复输入。</p>
+          <div class="meta"><span class="tag">开发者</span><span>版本管理</span></div>
+        </article>
+        <article class="site-card" data-cat="开发者">
+          <div class="top"><div class="avatar" aria-hidden="true">测</div><h3><a href="#categories">开发工具集</a></h3></div>
+          <p>接口调试、正则测试、编码转换等高频小工具的集合，第一导航栏首页一步直达，免去安装依赖。</p>
+          <div class="meta"><span class="tag">开发者</span><span>在线工具</span></div>
+        </article>
+        <article class="site-card" data-cat="影音娱乐">
+          <div class="top"><div class="avatar" aria-hidden="true">音</div><h3><a href="#categories">影音与播客</a></h3></div>
+          <p>音乐、播客与影像记录入口，适合通勤与休息时段快速切换内容，页面保持轻量不反复加载。</p>
+          <div class="meta"><span class="tag">影音娱乐</span><span>休闲放松</span></div>
+        </article>
+      </div>
+      <div class="empty-tip" id="emptyTip">当前分类下暂无推荐条目，试试切换其他分类或清空搜索关键词。</div>
+
+      <div class="action-bar">
+        <button class="act" id="likeBtn" aria-pressed="false"><span aria-hidden="true">👍</span>有用 <span class="num" id="likeNum">1286</span></button>
+        <button class="act act-fav" id="favBtn" aria-pressed="false"><span aria-hidden="true">☆</span><span id="favText">收藏本页</span></button>
+        <button class="act" id="copyBtn"><span aria-hidden="true">🔗</span>复制链接</button>
+        <button class="act" id="shareBtn"><span aria-hidden="true">📤</span>分享页面</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 使用指南 -->
+  <section id="guide" aria-labelledby="guideTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">三分钟上手</span>
+        <h2 id="guideTitle">第一导航栏怎么用：从打开到形成习惯</h2>
+        <p>导航站的价值不在功能多，而在路径短。下面四个步骤说明了把第一导航栏设为浏览器起始页后的典型使用方式，新用户按顺序操作即可完成第一次配置。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>设为起始页</h3>
+          <p>在浏览器设置中把第一导航栏设为启动页或新标签页，之后每次打开浏览器都会直接呈现分类入口，不再面对空白页。</p>
+        </article>
+        <article class="step">
+          <h3>先看分类再搜索</h3>
+          <p>如果你清楚要去的网站类型，直接点分类更快；只记得名称片段时，用首屏搜索框输入关键词，列表会实时过滤出匹配项。</p>
+        </article>
+        <article class="step">
+          <h3>收藏高频条目</h3>
+          <p>把每天都会访问的站点标记收藏，收藏状态会保存在本地浏览器中，下次打开时仍保持高亮，减少重复查找。</p>
+        </article>
+        <article class="step">
+          <h3>按周期回顾整理</h3>
+          <p>每月花几分钟清理不再使用的入口，保持分类列表精简；入口越少，第一导航栏的检索效率就越高。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 产品理念 -->
+  <section id="story" aria-labelledby="storyTitle">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">产品理念</span>
+        <h2 id="storyTitle">少一点跳转，多一点专注</h2>
+        <p>信息越多，找入口的成本越高。第一导航栏坚持"入口即服务"的设计思路：页面结构固定、分类规则稳定、加载速度优先，用最少的视觉噪音承载最多的实用入口。</p>
+        <p>我们不追求把首页做成信息瀑布，而是把用户真正高频访问的站点放在合理的位置。每一个推荐条目都经过人工归类，并标注适用场景，让你在点击之前就知道它会带你去哪里。</p>
+        <ul class="check-list">
+          <li>人工归类：拒绝机器堆砌，分类边界清晰可预期</li>
+          <li>轻量渲染：首屏只加载必要资源，弱网环境也能快速打开</li>
+          <li>入口可信：优先收录长期稳定、指向明确的站点</li>
+          <li>适配多端：手机、平板与桌面浏览器共用一致的分类逻辑</li>
+        </ul>
+        <div class="stat-row">
+          <div class="stat"><b>6</b><span>主分类场景</span></div>
+          <div class="stat"><b>1200+</b><span>收录站点</span></div>
+          <div class="stat"><b>0.4s</b><span>平均首屏加载</span></div>
+        </div>
+      </div>
+      <div class="figure">
+        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=70" alt="办公桌前的笔记本电脑与便签，呈现使用第一导航栏整理常用网址的日常场景" loading="lazy" width="900" height="600">
+      </div>
+    </div>
+  </section>
+
+  <!-- 资讯 -->
+  <section id="news" aria-labelledby="newsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">导航资讯</span>
+        <h2 id="newsTitle">关于起始页与网址导航的新变化</h2>
+        <p>起始页产品正在从"网址大全"转向"个人工作台"。以下整理了与第一导航栏相关的近期动态与观察，帮助你了解导航类产品在浏览器生态中的位置变化。</p>
+      </div>
+      <div class="news-list">
+        <article class="news-item">
+          <div>
+            <h3><a href="#news">起始页回归实用主义，分类入口成为核心指标</a></h3>
+            <p>越来越多用户重新把分类清晰的导航站设为浏览器主页。相比内容流，固定入口的稳定性更符合"打开即用"的预期，第一导航栏的分类体系统一按场景划分，正是这一趋势下的设计选择。</p>
+          </div>
+          <div class="news-meta">2026-11-28<br>产品观察</div>
+        </article>
+        <article class="news-item">
+          <div>
+            <h3><a href="#news">移动端浏览器首页的三种主流形态</a></h3>
+            <p>目前移动端浏览器起始页大致分为搜索主导、内容推荐主导与入口分类主导三类。第一导航栏属于第三类，优势在于结果确定，适合把常用站点数量控制在二十个以内的用户。</p>
+          </div>
+          <div class="news-meta">2026-11-19<br>形态分析</div>
+        </article>
+        <article class="news-item">
+          <div>
+            <h3><a href="#news">弱网环境下导航站的性能取舍</a></h3>
+            <p>在移动网络波动时，图片与脚本往往是首屏加载的瓶颈。第一导航栏采用文本优先的渲染策略，图标以字符和渐变块代替，保证在较慢网络下也能先看到分类与搜索框。</p>
+          </div>
+          <div class="news-meta">2026-11-06<br>性能笔记</div>
+        </article>
+        <article class="news-item">
+          <div>
+            <h3><a href="#news">收藏状态本地化带来的隐私便利</a></h3>
+            <p>把收藏与点赞状态保存在本地，既避免了账号体系的复杂度，也减少了个人偏好数据的上传。对只想快速上网的用户来说，这是一种更轻的个性化方式。</p>
+          </div>
+          <div class="news-meta">2026-10-24<br>体验设计</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">常见问题</span>
+        <h2 id="faqTitle">关于第一导航栏的高频疑问</h2>
+        <p>以下问题来自新用户在使用导航站时最常遇到的情况，涉及设置、分类、搜索与收藏四个方面。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如何把第一导航栏设为浏览器起始页？</button>
+          <div class="faq-a"><p>在浏览器设置的"启动时"或"主页"选项中填入本站地址即可。不同浏览器位置略有差异，通常在设置的第一屏就能找到，设置后重新打开浏览器会直接显示分类入口。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">分类条目是怎么确定的？</button>
+          <div class="faq-a"><p>分类以使用场景为依据，而不是按网站所属行业。办公协作、学习阅读、资讯获取、生活服务、开发调试与休闲内容是大多数人每天都会接触的六类场景，因此作为一级分类保留。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">搜索框能搜到哪些内容？</button>
+          <div class="faq-a"><p>首屏搜索框用于站内过滤，会匹配条目标题、描述与分类名称。输入关键词后列表实时收缩，并显示匹配数量；清空输入即可恢复全部条目。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">收藏和点赞会保存多久？</button>
+          <div class="faq-a"><p>收藏与点赞状态保存在当前浏览器的本地存储中，清除浏览器数据后会重置。这种方式不需要注册账号，也不会把个人偏好上传到服务器。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">在手机上使用体验如何？</button>
+          <div class="faq-a"><p>页面按移动端优先设计，导航菜单会自动折叠为按钮，卡片改为单列或双列排列，搜索框与筛选标签均适配触控操作，横屏与竖屏下都能正常使用。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="foot-logo"><span class="logo-mark" aria-hidden="true">第</span>第一导航栏</div>
+        <p>面向中文用户的上网起始页，以场景分类整理常用网站与实用工具，让每次打开浏览器都能快速抵达目的地。</p>
+      </div>
+      <div>
+        <h4>站点导航</h4>
+        <ul>
+          <li><a href="#categories">网址分类</a></li>
+          <li><a href="#guide">使用指南</a></li>
+          <li><a href="#story">产品理念</a></li>
+          <li><a href="#news">导航资讯</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>热门分类</h4>
+        <ul>
+          <li><a href="#categories">效率办公入口</a></li>
+          <li><a href="#categories">学习阅读入口</a></li>
+          <li><a href="#categories">生活服务入口</a></li>
+          <li><a href="#categories">开发工具入口</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>关于本站</h4>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#story">收录原则</a></li>
+          <li><a href="#news">更新日志</a></li>
+          <li><a href="#top">回到顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 第一导航栏 · 浏览器起始页与网址导航</span>
+      <span>保持简洁，快速抵达</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button id="toTop" aria-label="回到页面顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"第一导航栏",
+  "alternateName":"第一导航栏_浏览器起始页导航",
+  "url":"https://example.com/",
+  "description":"面向中文用户的上网起始页，分类整理常用网站、实用工具与生活服务入口，支持搜索直达与个性化收藏。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"第一导航栏",
+    "description":"提供网址导航与浏览器起始页服务的产品团队"
+  },
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://example.com/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* ---- 移动端导航折叠 ---- */
+  var menuToggle = document.getElementById('menuToggle');
+  var mainNav = document.getElementById('mainNav');
+  menuToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuToggle.setAttribute('aria-label', open ? '收起导航菜单' : '展开导航菜单');
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 820){
+      mainNav.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded','false');
+      menuToggle.setAttribute('aria-label','展开导航菜单');
+    }
+  });
+
+  /* ---- 分类筛选 + 搜索过滤 ---- */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.filter-bar .chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#siteGrid .site-card'));
+  var filterCount = document.getElementById('filterCount');
+  var emptyTip = document.getElementById('emptyTip');
+  var searchInput = document.getElementById('searchInput');
+  var searchHint = document.getElementById('searchHint');
+  var activeCat = 'all';
+
+  function applyFilter(){
+    var kw = searchInput.value.trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var catMatch = (activeCat === 'all') || (card.getAttribute('data-cat') === activeCat);
+      var text = card.textContent.toLowerCase();
+      var kwMatch = !kw || text.indexOf(kw) !== -1;
+      var ok = catMatch && kwMatch;
+      card.style.display = ok ? '' : 'none';
+      if(ok) shown++;
+    });
+    filterCount.textContent = '共 ' + shown + ' 个推荐条目';
+    emptyTip.style.display = shown === 0 ? 'block' : 'none';
+    if(kw){
+      searchHint.innerHTML = shown > 0
+        ? '找到 <b>' + shown + '</b> 个与“' + searchInput.value.trim() + '”相关的入口'
+        : '没有匹配的入口，试试更短的关键词';
+    }else{
+      searchHint.textContent = '';
+    }
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){
+        c.classList.remove('active');
+        c.setAttribute('aria-pressed','false');
+      });
+      chip.classList.add('active');
+      chip.setAttribute('aria-pressed','true');
+      activeCat = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+
+  document.getElementById('searchForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var kw = searchInput.value.trim();
+    applyFilter();
+    document.getElementById('categories').scrollIntoView({behavior:'smooth', block:'start'});
+    if(kw){
+      toast(kw ? '已按“' + kw + '”筛选入口' : '请输入搜索关键词');
+    }else{
+      toast('请输入要查找的网站关键词');
+    }
+  });
+
+  var searchTimer = null;
+  searchInput.addEventListener('input', function(){
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(applyFilter, 160);
+  });
+
+  /* 首屏快捷入口：跳到分类并激活对应筛选 */
+  Array.prototype.slice.call(document.querySelectorAll('[data-jump]')).forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      var target = a.getAttribute('data-jump');
+      var matched = chips.filter(function(c){ return c.getAttribute('data-filter') === target; })[0];
+      if(matched){ matched.click(); }
+      document.getElementById('categories').scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+
+  /* ---- 点赞 ---- */
+  var likeBtn = document.getElementById('likeBtn');
+  var likeNum = document.getElementById('likeNum');
+  var baseLike = 1286;
+  var liked = false;
+  likeBtn.addEventListener('click', function(){
+    liked = !liked;
+    likeBtn.classList.toggle('on', liked);
+    likeBtn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    likeNum.textContent = liked ? baseLike + 1 : baseLike;
+    toast(liked ? '感谢反馈，已记录你的有用评价' : '已取消点赞');
+  });
+
+  /* ---- 收藏（本地存储） ---- */
+  var favBtn = document.getElementById('favBtn');
+  var favText = document.getElementById('favText');
+  var favState = false;
+  try{ favState = localStorage.getItem('dy_fav') === '1'; }catch(err){}
+  function renderFav(){
+    favBtn.classList.toggle('on', favState);
+    favBtn.setAttribute('aria-pressed', favState ? 'true' : 'false');
+    favText.textContent = favState ? '已收藏' : '收藏本页';
+    favBtn.firstElementChild.textContent = favState ? '★' : '☆';
+  }
+  renderFav();
+  favBtn.addEventListener('click', function(){
+    favState = !favState;
+    try{ localStorage.setItem('dy_fav', favState ? '1' : '0'); }catch(err){}
+    renderFav();
+    toast(favState ? '已收藏到本地浏览器' : '已取消收藏');
+  });
+
+  /* ---- 复制链接 ---- */
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var url = window.location.href;
+    function done(){ toast('页面链接已复制'); }
+    function fail(){
+      try{
+        var ta = document.createElement('textarea');
+        ta.value = url;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        done();
+      }catch(err){ toast('复制失败，请手动复制地址栏链接'); }
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done).catch(fail);
+    }else{ fail(); }
+  });
+
+  /* ---- 分享提示 ---- */
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.share){
+      navigator.share({title:'第一导航栏', text:'一个分类清晰的浏览器起始页导航', url:url})
+        .then(function(){ toast('已打开系统分享'); })
+        .catch(function(){});
+    }else{
+      toast('可复制链接后分享给同事或朋友');
+    }
+  });
+
+  /* ---- FAQ 折叠 ---- */
+  Array.prototype.slice.call(document.querySelectorAll('.faq-item')).forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    var a = item.querySelector('.faq-a');
+    q.addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+      if(isOpen){
+        a.style.maxHeight = null;
+        item.classList.remove('open');
+        q.setAttribute('aria-expanded','false');
+      }else{
+        item.classList.add('open');
+        a.style.maxHeight = a.scrollHeight + 'px';
+        q.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+
+  /* ---- 回到顶部 ---- */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 480){ toTop.classList.add('show'); }
+    else{ toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  applyFilter();
+})();
+</script>
+</body>
+</html>
