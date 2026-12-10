@@ -1,0 +1,873 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>45分钟过瘾拨萝卜_趣味农事体验攻略_周末亲子田园玩法</title>
+<meta name="description" content="45分钟过瘾拨萝卜，沉浸式田园拔萝卜体验指南，讲清时间安排、萝卜品种、工具准备、亲子玩法与周末农场预约要点，让一次田园乐趣拔得尽兴又高效。">
+<meta name="keywords" content="45分钟过瘾拨萝卜,田园体验,亲子农场,周末活动">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.tianye-roots.example/">
+<style>
+:root{
+  --brand:#2f7d4f;
+  --brand-deep:#1d5b39;
+  --brand-light:#8fd3a8;
+  --accent:#e08b3c;
+  --accent-soft:#f7c98b;
+  --ink:#1f2a24;
+  --ink-soft:#4b5a52;
+  --line:#dfe8e2;
+  --bg:#f4f8f5;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 8px 24px rgba(29,91,57,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,.9rem + .2vw,17px);
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand-deep);text-decoration:none;}
+a:hover,a:focus-visible{color:var(--accent);text-decoration:underline;}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px;}
+.container{width:min(1160px,92%);margin-inline:auto;}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(244,248,245,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.nav-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0;}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.1rem;color:var(--brand-deep);letter-spacing:.5px;}
+.logo .dot{width:34px;height:34px;border-radius:50%;background:linear-gradient(140deg,var(--brand),var(--brand-light));display:grid;place-items:center;color:#fff;font-size:.95rem;}
+.nav-links{display:flex;gap:1.2rem;list-style:none;align-items:center;}
+.nav-links a{font-size:.94rem;font-weight:600;color:var(--ink-soft);padding:.25rem 0;border-bottom:2px solid transparent;}
+.nav-links a:hover,.nav-links a:focus-visible{color:var(--brand-deep);border-bottom-color:var(--brand);text-decoration:none;}
+.nav-toggle{display:none;background:var(--brand);color:#fff;border:0;border-radius:10px;padding:.5rem .8rem;font-size:1rem;cursor:pointer;}
+.nav-toggle:hover{background:var(--brand-deep);}
+
+/* Hero */
+.hero{
+  position:relative;color:#fff;overflow:hidden;
+  background:linear-gradient(120deg,#1d5b39 0%,#2f7d4f 55%,#4f9a68 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 78% 20%,rgba(247,201,139,.28),transparent 55%);
+  pointer-events:none;
+}
+.hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center;padding:4rem 0 4.4rem;}
+.hero h1{font-size:clamp(1.7rem,2.4vw + 1rem,2.9rem);line-height:1.28;letter-spacing:1px;margin-bottom:1rem;}
+.hero h1 em{font-style:normal;color:var(--accent-soft);}
+.hero p.lead{font-size:1.03rem;color:#e8f3ec;max-width:38em;margin-bottom:1.6rem;}
+.hero-badges{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.8rem;}
+.badge{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.34);padding:.3rem .85rem;border-radius:999px;font-size:.84rem;}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;}
+.btn{display:inline-block;padding:.72rem 1.5rem;border-radius:999px;font-weight:700;font-size:.95rem;border:2px solid transparent;cursor:pointer;transition:transform .18s,background .18s,color .18s;}
+.btn-primary{background:var(--accent);color:#231402;}
+.btn-primary:hover{background:var(--accent-soft);transform:translateY(-2px);text-decoration:none;color:#231402;}
+.btn-ghost{border-color:rgba(255,255,255,.65);color:#fff;}
+.btn-ghost:hover{background:#fff;color:var(--brand-deep);transform:translateY(-2px);text-decoration:none;}
+.hero-figure{border-radius:22px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.26);border:4px solid rgba(255,255,255,.25);}
+.hero-figure img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3;}
+
+/* Section base */
+section{padding:3.6rem 0;}
+.sec-head{max-width:48rem;margin-bottom:2.2rem;}
+.sec-tag{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:2px;color:var(--brand);background:#e4f1e9;padding:.2rem .8rem;border-radius:999px;margin-bottom:.7rem;}
+.sec-head h2{font-size:clamp(1.4rem,1vw + 1.15rem,2rem);color:var(--brand-deep);line-height:1.35;}
+.sec-head p{margin-top:.7rem;color:var(--ink-soft);}
+
+/* Intro cards */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s;}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(29,91,57,.16);}
+.card h3{font-size:1.1rem;color:var(--brand-deep);margin-bottom:.55rem;}
+.card p{color:var(--ink-soft);font-size:.95rem;}
+.card .num{font-size:1.6rem;font-weight:800;color:var(--accent);line-height:1;margin-bottom:.5rem;display:block;}
+
+/* Timeline */
+.timeline{position:relative;margin-top:.5rem;padding-left:1.6rem;border-left:3px dashed var(--brand-light);}
+.tl-item{position:relative;padding:0 0 1.6rem 1.1rem;}
+.tl-item::before{content:"";position:absolute;left:-1.62rem;top:.45rem;width:.95rem;height:.95rem;border-radius:50%;background:var(--accent);border:3px solid var(--bg);box-shadow:0 0 0 2px var(--accent);}
+.tl-item h3{font-size:1.02rem;color:var(--brand-deep);margin-bottom:.25rem;}
+.tl-item span.t{font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums;}
+.tl-item p{color:var(--ink-soft);font-size:.94rem;}
+
+/* Split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem;align-items:center;}
+.split figure{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);}
+.split figure img{aspect-ratio:16/11;object-fit:cover;width:100%;}
+.split h2{font-size:clamp(1.35rem,1vw + 1.05rem,1.9rem);color:var(--brand-deep);margin-bottom:.9rem;}
+.split p{color:var(--ink-soft);margin-bottom:.9rem;}
+.check-list{list-style:none;margin-top:.4rem;}
+.check-list li{padding-left:1.6rem;position:relative;margin-bottom:.5rem;color:var(--ink-soft);font-size:.95rem;}
+.check-list li::before{content:"✓";position:absolute;left:0;top:0;color:var(--brand);font-weight:800;}
+
+/* Filter / chips */
+.chips{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.6rem;}
+.chip{border:1.5px solid var(--line);background:#fff;color:var(--ink-soft);border-radius:999px;padding:.38rem 1rem;font-size:.88rem;font-weight:600;cursor:pointer;transition:all .18s;}
+.chip:hover{border-color:var(--brand);color:var(--brand-deep);}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;}
+.chip:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+
+.tool-row{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:1.4rem;align-items:center;}
+.search-box{flex:1 1 240px;display:flex;gap:.5rem;}
+.search-box input{flex:1;padding:.62rem .95rem;border:1.5px solid var(--line);border-radius:10px;font-size:.95rem;color:var(--ink);background:#fff;}
+.search-box input:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px rgba(47,125,79,.18);}
+.search-box button{background:var(--brand);color:#fff;border:0;border-radius:10px;padding:.62rem 1.15rem;font-weight:700;cursor:pointer;}
+.search-box button:hover{background:var(--brand-deep);}
+.empty-tip{display:none;padding:1.2rem;border:1px dashed var(--line);border-radius:12px;color:var(--ink-soft);text-align:center;background:#fff;}
+
+.cards-4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.3rem;}
+.tool-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s;}
+.tool-card:hover{transform:translateY(-5px);box-shadow:0 16px 32px rgba(29,91,57,.16);}
+.tool-card img{aspect-ratio:16/10;object-fit:cover;width:100%;}
+.tool-body{padding:1.05rem 1.1rem 1.2rem;display:flex;flex-direction:column;flex:1;}
+.tool-body h3{font-size:1rem;color:var(--brand-deep);margin-bottom:.35rem;}
+.tool-body p{font-size:.88rem;color:var(--ink-soft);flex:1;}
+.tag-line{margin-top:.7rem;display:flex;gap:.4rem;flex-wrap:wrap;}
+.tag-line span{font-size:.74rem;background:#eaf4ee;color:var(--brand-deep);padding:.12rem .55rem;border-radius:6px;font-weight:600;}
+.react-row{margin-top:.85rem;display:flex;gap:.7rem;align-items:center;}
+.like-btn,.fav-btn{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:.28rem .8rem;font-size:.82rem;font-weight:700;color:var(--ink-soft);cursor:pointer;display:inline-flex;align-items:center;gap:.3rem;transition:all .18s;}
+.like-btn:hover,.fav-btn:hover{border-color:var(--brand);color:var(--brand-deep);}
+.like-btn.liked{background:#fdece7;border-color:var(--accent);color:#b3591a;}
+.fav-btn.faved{background:#eaf4ee;border-color:var(--brand);color:var(--brand-deep);}
+.react-row .err-msg{font-size:.78rem;color:#b02318;}
+
+/* FAQ */
+.faq-list{max-width:52rem;margin-inline:auto;}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.8rem;overflow:hidden;}
+.faq-q{width:100%;text-align:left;background:#fff;border:0;padding:1rem 1.2rem;font-size:1rem;font-weight:700;color:var(--brand-deep);cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;}
+.faq-q .icon{color:var(--accent);font-weight:900;transition:transform .2s;}
+.faq-item.open .faq-q .icon{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.2rem;color:var(--ink-soft);font-size:.94rem;}
+.faq-item.open .faq-a{max-height:400px;padding-bottom:1.1rem;}
+
+/* Stats band */
+.band{background:linear-gradient(120deg,#1d5b39,#2f7d4f);color:#fff;border-radius:22px;padding:2.6rem 2rem;display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;text-align:center;}
+.band .stat b{display:block;font-size:clamp(1.5rem,1.4vw + 1rem,2.2rem);color:var(--accent-soft);line-height:1.2;}
+.band .stat span{font-size:.88rem;color:#dcebe1;}
+
+/* Comment */
+.comment{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;box-shadow:var(--shadow);}
+.comment h3{color:var(--brand-deep);margin-bottom:.9rem;font-size:1.1rem;}
+.comment .cm-item{border-top:1px solid var(--line);padding:.9rem 0 0;margin-top:.9rem;font-size:.93rem;color:var(--ink-soft);}
+.comment .cm-item strong{color:var(--brand-deep);}
+.comment-form{display:flex;flex-direction:column;gap:.6rem;margin-top:1rem;}
+.comment-form input,.comment-form textarea{border:1.5px solid var(--line);border-radius:10px;padding:.6rem .85rem;font-size:.93rem;font-family:inherit;color:var(--ink);}
+.comment-form input:focus,.comment-form textarea:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px rgba(47,125,79,.18);}
+.comment-form button{align-self:flex-start;background:var(--brand);color:#fff;border:0;border-radius:10px;padding:.55rem 1.3rem;font-weight:700;cursor:pointer;}
+.comment-form button:hover{background:var(--brand-deep);}
+
+/* Footer */
+.site-footer{background:#14382a;color:#cfe3d7;padding:3rem 0 1.6rem;margin-top:1rem;}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem;margin-bottom:2rem;}
+.site-footer h4{color:#fff;font-size:1rem;margin-bottom:.8rem;}
+.site-footer p,.site-footer a{font-size:.9rem;color:#cfe3d7;}
+.site-footer a:hover{color:var(--accent-soft);}
+.site-footer ul{list-style:none;}
+.site-footer ul li{margin-bottom:.45rem;}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.14);padding-top:1.2rem;font-size:.82rem;color:#9fbdab;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+
+/* Toast / back top */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:var(--brand-deep);color:#fff;padding:.7rem 1.4rem;border-radius:999px;
+  font-size:.9rem;box-shadow:0 10px 26px rgba(0,0,0,.24);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:99;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+.back-top{position:fixed;right:1.2rem;bottom:1.4rem;width:46px;height:46px;border-radius:50%;border:0;background:var(--brand);color:#fff;font-size:1.15rem;cursor:pointer;box-shadow:0 8px 20px rgba(29,91,57,.3);display:none;place-items:center;z-index:90;}
+.back-top.show{display:grid;}
+.back-top:hover{background:var(--brand-deep);}
+
+/* Modal */
+.modal-mask{position:fixed;inset:0;background:rgba(20,56,42,.55);display:none;place-items:center;z-index:120;padding:1.2rem;}
+.modal-mask.show{display:grid;}
+.modal{background:#fff;border-radius:18px;max-width:460px;width:100%;padding:1.8rem;position:relative;box-shadow:0 24px 50px rgba(0,0,0,.3);}
+.modal h3{color:var(--brand-deep);margin-bottom:.6rem;}
+.modal p{color:var(--ink-soft);font-size:.93rem;margin-bottom:.9rem;}
+.modal label{display:block;font-size:.86rem;font-weight:700;color:var(--ink);margin:.6rem 0 .25rem;}
+.modal input,.modal select,.modal textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:.55rem .8rem;font-size:.92rem;font-family:inherit;color:var(--ink);}
+.modal input:focus,.modal select:focus,.modal textarea:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px rgba(47,125,79,.18);}
+.modal .modal-actions{display:flex;gap:.6rem;margin-top:1.1rem;}
+.modal .modal-actions button{flex:1;border-radius:10px;padding:.6rem;font-weight:700;cursor:pointer;border:0;}
+.modal .btn-solid{background:var(--brand);color:#fff;}
+.modal .btn-solid:hover{background:var(--brand-deep);}
+.modal .btn-plain{background:#eef4f0;color:var(--brand-deep);}
+.modal .close-x{position:absolute;top:.7rem;right:.9rem;background:none;border:0;font-size:1.3rem;color:var(--ink-soft);cursor:pointer;}
+.modal .close-x:hover{color:var(--accent);}
+.form-hint{font-size:.8rem;color:#b02318;margin-top:.4rem;display:none;}
+
+/* Media queries */
+@media (max-width:1024px){
+  .grid-3{grid-template-columns:repeat(2,1fr);}
+  .cards-4{grid-template-columns:repeat(3,1fr);}
+  .hero-inner{grid-template-columns:1fr;padding:3rem 0 3.4rem;}
+  .hero-figure{max-width:560px;}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-block;}
+  .nav-links{
+    position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;
+    align-items:flex-start;gap:0;padding:.5rem 6%;box-shadow:0 14px 26px rgba(29,91,57,.14);
+    border-bottom:1px solid var(--line);display:none;
+  }
+  .nav-links.open{display:flex;}
+  .nav-links li{width:100%;border-top:1px solid var(--line);}
+  .nav-links li:first-child{border-top:0;}
+  .nav-links a{display:block;padding:.75rem 0;font-size:.96rem;}
+  .grid-3,.cards-4{grid-template-columns:repeat(2,1fr);}
+  .split{grid-template-columns:1fr;gap:1.6rem;}
+  .band{grid-template-columns:repeat(2,1fr);}
+  .foot-grid{grid-template-columns:1fr;}
+  section{padding:2.6rem 0;}
+}
+@media (max-width:520px){
+  .grid-3,.cards-4{grid-template-columns:1fr;}
+  .hero-badges{gap:.45rem;}
+  .badge{font-size:.78rem;}
+  .band{padding:2rem 1.2rem;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;}
+  html{scroll-behavior:auto;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-bar">
+    <a class="logo" href="#top" aria-label="45分钟过瘾拨萝卜 首页">
+      <span class="dot" aria-hidden="true">卜</span>
+      45分钟过瘾拨萝卜
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">菜单</button>
+    <nav aria-label="主导航">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#why">为何过瘾</a></li>
+        <li><a href="#plan">45分钟节奏</a></li>
+        <li><a href="#tools">装备清单</a></li>
+        <li><a href="#plot">地块与品种</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#talk">互动留言</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="container hero-inner">
+      <div>
+        <h1 id="heroTitle">45分钟过瘾拨萝卜：<em>一场刚刚好的田园痛快</em></h1>
+        <p class="lead">时间不用太长，动作不能太少。45分钟过瘾拨萝卜，把弯腰、握叶、上提、抖土这一整套动作做成节奏，既能让力气落到实处，也能让心情在泥土气息里松开。适合周末亲子、朋友结伴和想短暂离开屏幕的都市人。</p>
+        <div class="hero-badges">
+          <span class="badge">单次45分钟</span>
+          <span class="badge">亲子可选</span>
+          <span class="badge">轻体力农事</span>
+          <span class="badge">当日往返</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#plan">查看45分钟节奏</a>
+          <a class="btn btn-ghost" href="#tools">准备装备</a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?auto=format&fit=crop&w=900&q=70" alt="田垄间刚拔起的白萝卜带着泥土，叶片青绿，呈现45分钟过瘾拨萝卜的现场质感" loading="eager" width="900" height="675">
+      </figure>
+    </div>
+  </section>
+
+  <!-- Why -->
+  <section id="why" aria-labelledby="whyTitle">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">体验解析</span>
+        <h2 id="whyTitle">为什么45分钟就足够过瘾</h2>
+        <p>拔萝卜的痛快，来自短时间内密集完成的动作反馈。时间太短像走过场，太长又容易疲惫。45分钟过瘾拨萝卜被许多田园体验者视为甜点区：手上有活、心里有数、身体有微微发热的满足。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <span class="num">01</span>
+          <h3>动作反馈直接</h3>
+          <p>握住叶柄、轻轻晃动、顺势上提，萝卜脱离土壤的那一瞬有明确的重量变化。每一次成功的拔萝卜都会给出即时反馈，45分钟内能反复体验这种小成就，节奏紧凑不拖沓。</p>
+        </article>
+        <article class="card">
+          <span class="num">02</span>
+          <h3>注意力被收拢</h3>
+          <p>在田垄里，人会自动把注意力放在脚下与手边。45分钟过瘾拨萝卜像一次轻量的专注练习，视线离开屏幕，思绪跟着叶片与泥土走，结束后常有人说脑袋空得很舒服。</p>
+        </article>
+        <article class="card">
+          <span class="num">03</span>
+          <h3>体力刚好不伤身</h3>
+          <p>连续拔上四十分钟已足够让肩背和腿后侧参与发力。45分钟的安排保留了热身与收尾，中途可停可歇，既能出汗又不过度，适合多数普通人的周末体力水位。</p>
+        </article>
+        <article class="card">
+          <span class="num">04</span>
+          <h3>成果看得见</h3>
+          <p>四十五分钟下来，篮子里的萝卜是实打实的收获。把拔萝卜的战果称重、装袋、拍照，离场时手里有东西，记忆也有落点，这份确定感是许多体验项目给不了的。</p>
+        </article>
+        <article class="card">
+          <span class="num">05</span>
+          <h3>亲子共处有分工</h3>
+          <p>孩子负责找叶子、家长负责拔，或互换角色。45分钟过瘾拨萝卜的长度刚好覆盖孩子的注意力区间，不容易出现中段闹情绪，亲子之间的配合度反而更高。</p>
+        </article>
+        <article class="card">
+          <span class="num">06</span>
+          <h3>拍照不用太赶</h3>
+          <p>光线合适的田垄、带泥的萝卜、卷起的袖口，都是自然成片的元素。四十五分钟留出了拍照与休息的余量，不必为了赶行程而放弃记录，体验与留念可以同时完成。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Plan -->
+  <section id="plan" aria-labelledby="planTitle">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">时间编排</span>
+        <h2 id="planTitle">45分钟过瘾拨萝卜的五段节奏</h2>
+        <p>把45分钟切成五段，让体力与兴奋度都有起伏。以下节奏适合多数田园体验场地，可按时段前后微调，核心是热身、密集拔萝卜、收尾整理三步不缺。</p>
+      </div>
+      <div class="split">
+        <div class="timeline">
+          <div class="tl-item">
+            <h3><span class="t">00–05 分钟</span> 入场与热身</h3>
+            <p>先绕田垄慢走一圈，看看土壤干湿、叶片状态和行距。做几次肩部绕环与原地抬腿，把手腕脚踝活动开。工作人员若讲解拔萝卜的握法，这一段要听清楚。</p>
+          </div>
+          <div class="tl-item">
+            <h3><span class="t">05–15 分钟</span> 试拔与找手感</h3>
+            <p>先挑两三棵叶片挺立、根肩露头的萝卜练手。手掌贴住叶柄基部，不要只捏叶片，左右微晃让周围土壤松动，再顺着根部方向稳稳上提，这是45分钟过瘾拨萝卜的基础手感。</p>
+          </div>
+          <div class="tl-item">
+            <h3><span class="t">15–30 分钟</span> 密集拔萝卜</h3>
+            <p>进入主时段，按行推进，拔起后抖掉浮土、码进篮子。这一段最过瘾，也最容易用力过猛，建议每拔五六棵就直一直腰，换换重心，让呼吸保持均匀。</p>
+          </div>
+          <div class="tl-item">
+            <h3><span class="t">30–40 分钟</span> 挑选与整理</h3>
+            <p>检查篮子里的萝卜，剔除裂口或虫咬明显的个体。把叶片归堆、泥土回填，让田垄恢复整齐。整理环节看似琐碎，却让45分钟过瘾拨萝卜更像一次完整的农事过程。</p>
+          </div>
+          <div class="tl-item">
+            <h3><span class="t">40–45 分钟</span> 称重与合影</h3>
+            <p>称一称收成，给孩子报出重量数字，再拍几张带泥的合影。最后用清水简单冲洗双手，带着萝卜和好心情离场，时间卡得刚刚好，不拖也不赶。</p>
+          </div>
+        </div>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=900&q=70" alt="农场田垄边摆放的竹篮与刚收获的萝卜，作为45分钟过瘾拨萝卜收获环节的实景" loading="lazy" width="900" height="619">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tools -->
+  <section id="tools" aria-labelledby="toolsTitle">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">装备清单</span>
+        <h2 id="toolsTitle">拔萝卜前值得准备的六件小物</h2>
+        <p>装备不求多，求顺手。下面的清单围绕45分钟过瘾拨萝卜的实际场景展开，可按场地条件取舍。点击标签可筛选，也可以直接搜索关键词。</p>
+      </div>
+
+      <div class="tool-row">
+        <div class="chips" id="chipGroup" role="group" aria-label="装备分类筛选">
+          <button class="chip active" data-cat="all" aria-pressed="true">全部</button>
+          <button class="chip" data-cat="穿戴" aria-pressed="false">穿戴</button>
+          <button class="chip" data-cat="用具" aria-pressed="false">用具</button>
+          <button class="chip" data-cat="收拾" aria-pressed="false">收拾</button>
+        </div>
+      </div>
+      <div class="tool-row">
+        <div class="search-box">
+          <input type="search" id="toolSearch" placeholder="搜索装备，如：手套、篮子" aria-label="搜索装备">
+          <button type="button" id="toolSearchBtn">搜索</button>
+        </div>
+      </div>
+
+      <div class="cards-4" id="toolGrid">
+        <article class="tool-card" data-cat="穿戴" data-keywords="手套 防滑 叶柄 泥土">
+          <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=600&q=70" alt="园艺防滑手套放在木桌上，用于45分钟过瘾拨萝卜时保护手掌" loading="lazy" width="600" height="375">
+          <div class="tool-body">
+            <h3>防滑手套</h3>
+            <p>叶柄粗糙、泥土湿滑，薄款防滑手套能减少磨手，也不影响触感。选指尖有颗粒的款式更稳。</p>
+            <div class="tag-line"><span>穿戴</span><span>护手</span></div>
+            <div class="react-row">
+              <button class="like-btn" type="button" aria-pressed="false">♡ <span class="like-num">128</span></button>
+              <button class="fav-btn" type="button" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="tool-card" data-cat="穿戴" data-keywords="鞋 防滑 田垄 泥地">
+          <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=70" alt="一双耐脏运动鞋，适合45分钟过瘾拨萝卜时在田垄行走" loading="lazy" width="600" height="375">
+          <div class="tool-body">
+            <h3>耐脏防滑鞋</h3>
+            <p>田垄土面可能松软，鞋底纹路深一点更安全。深色系省心，回家冲一冲就能继续穿。</p>
+            <div class="tag-line"><span>穿戴</span><span>行走</span></div>
+            <div class="react-row">
+              <button class="like-btn" type="button" aria-pressed="false">♡ <span class="like-num">96</span></button>
+              <button class="fav-btn" type="button" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="tool-card" data-cat="用具" data-keywords="小铲 松土 萝卜 根系">
+          <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=600&q=70" alt="园艺小铲插入土壤松动萝卜根部，辅助45分钟过瘾拨萝卜" loading="lazy" width="600" height="375">
+          <div class="tool-body">
+            <h3>园艺小铲</h3>
+            <p>遇到土质偏硬或萝卜较大时，先在侧面松一松土，再上手提，能减少断根和裂口。</p>
+            <div class="tag-line"><span>用具</span><span>松土</span></div>
+            <div class="react-row">
+              <button class="like-btn" type="button" aria-pressed="false">♡ <span class="like-num">143</span></button>
+              <button class="fav-btn" type="button" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="tool-card" data-cat="用具" data-keywords="竹篮 装萝卜 透气">
+          <img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=600&q=70" alt="竹编篮子盛放刚拔下的萝卜，是45分钟过瘾拨萝卜的装运工具" loading="lazy" width="600" height="375">
+          <div class="tool-body">
+            <h3>透气竹篮</h3>
+            <p>比塑料袋更透气，萝卜表面水分不易积在袋底。篮子还可以顺手把叶片集中带走。</p>
+            <div class="tag-line"><span>用具</span><span>装运</span></div>
+            <div class="react-row">
+              <button class="like-btn" type="button" aria-pressed="false">♡ <span class="like-num">157</span></button>
+              <button class="fav-btn" type="button" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="tool-card" data-cat="收拾" data-keywords="湿巾 擦手 清水">
+          <img src="https://images.unsplash.com/photo-1583947215259-38e31be8751f?auto=format&fit=crop&w=600&q=70" alt="湿纸巾与矿泉水放在田边，用于45分钟过瘾拨萝卜结束后的清洁" loading="lazy" width="600" height="375">
+          <div class="tool-body">
+            <h3>湿巾与清水</h3>
+            <p>收尾阶段先擦手再喝水，体验感会好很多。带一小瓶清水冲掉指缝里的泥更清爽。</p>
+            <div class="tag-line"><span>收拾</span><span>清洁</span></div>
+            <div class="react-row">
+              <button class="like-btn" type="button" aria-pressed="false">♡ <span class="like-num">74</span></button>
+              <button class="fav-btn" type="button" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="tool-card" data-cat="收拾" data-keywords="保鲜袋 带回 分享">
+          <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=600&q=70" alt="袋装萝卜与叶菜准备带回，延续45分钟过瘾拨萝卜的收获" loading="lazy" width="600" height="375">
+          <div class="tool-body">
+            <h3>保鲜袋</h3>
+            <p>萝卜带回家后先别急着洗，擦掉浮土放阴凉处，几天内风味更稳定。分袋装还可以送朋友。</p>
+            <div class="tag-line"><span>收拾</span><span>分享</span></div>
+            <div class="react-row">
+              <button class="like-btn" type="button" aria-pressed="false">♡ <span class="like-num">88</span></button>
+              <button class="fav-btn" type="button" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty-tip" id="emptyTip">没有找到匹配的装备，换个关键词试试，比如“手套”或“篮子”。</p>
+    </div>
+  </section>
+
+  <!-- Plot & Varieties -->
+  <section id="plot" aria-labelledby="plotTitle">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">地块与品种</span>
+        <h2 id="plotTitle">不同萝卜，拔起来的痛快也不同</h2>
+        <p>同样是45分钟过瘾拨萝卜，地块与品种会直接影响手感。了解萝卜的形态与土壤状况，拔的时候更有把握，也更不容易断根。</p>
+      </div>
+      <div class="split">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1590868309235-ea34bed7bd7f?auto=format&fit=crop&w=900&q=70" alt="整齐的萝卜田垄与青绿叶片，展示45分钟过瘾拨萝卜的种植环境" loading="lazy" width="900" height="619">
+        </figure>
+        <div>
+          <h2>看叶识根，按土定力</h2>
+          <p>叶片浓密挺立的萝卜通常长势稳定，根肩微露土面的更容易上手。沙壤土松软，轻轻晃动即可提起；黏土偏重，先用小铲在侧面松动，再用双手稳稳上提。45分钟过瘾拨萝卜的关键不在力气大小，而在与土壤配合的巧劲。</p>
+          <ul class="check-list">
+            <li>白萝卜体量大，适合练习稳提与抖土，成就感强。</li>
+            <li>樱桃萝卜体积小，适合孩子快速上手，四十五分钟能拔许多棵。</li>
+            <li>青萝卜根肩明显，握住叶柄基部发力更省劲。</li>
+            <li>水浇得透的地块先等土稍干，太湿容易带起大块泥。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats band -->
+  <section aria-labelledby="statTitle">
+    <div class="container">
+      <h2 id="statTitle" class="sec-head" style="max-width:100%;margin-bottom:1.4rem;font-size:clamp(1.35rem,1vw + 1.05rem,1.9rem);color:var(--brand-deep);">一次45分钟过瘾拨萝卜的参考数值</h2>
+      <div class="band">
+        <div class="stat"><b>45<small>分钟</small></b><span>单次体验时长</span></div>
+        <div class="stat"><b>15–25<small>棵</small></b><span>普通成年人参考收获</span></div>
+        <div class="stat"><b>3–5<small>公斤</small></b><span>中等萝卜大致重量</span></div>
+        <div class="stat"><b>2<small>次</small></b><span>建议的舒展休息次数</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">常见问题</span>
+        <h2 id="faqTitle">关于45分钟过瘾拨萝卜的问答</h2>
+        <p>把大家最常问的几件事集中回答，出发前看一遍，现场会从容许多。</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">45分钟过瘾拨萝卜适合完全没经验的人吗？<span class="icon" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>适合。拔萝卜的基础动作只有握、晃、提三步，现场通常会有简短讲解。前十分钟用来找手感，之后按行推进即可。体力一般的人可以多停两次，把节奏放慢，同样能完成一次完整的体验。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">孩子多大可以参与拔萝卜？<span class="icon" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>五六岁以上可以尝试小棵萝卜，家长在旁边看护并帮忙松土。更小的孩子适合负责找叶片、把萝卜码进篮子这类轻任务。45分钟的长度对儿童较友好，中途安排一次喝水和拍合影，注意力更容易维持。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">什么时间来田里比较舒服？<span class="icon" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>上午九点到十点、下午三点以后通常更温和，地面温度不至于过高。雨刚停时土壤过湿，可以稍等半天再进田，拔萝卜会更轻松，萝卜表面也更干净。冬季注意保暖，手套与围巾能明显提升舒适感。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">拔出来的萝卜如何带回和保存？<span class="icon" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>先抖掉浮土，不要立刻水洗。用透气袋或纸袋分装，放在阴凉通风处，三五天内食用风味较好。叶子可以单独装起来做汤或腌制，避免闷在袋里让根部受潮。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">45分钟够不够拍照和休息？<span class="icon" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>够。把密集拔萝卜安排在中间二十分钟，前后各留出几分钟休息与拍照，整体不显仓促。若团队人多需要轮流取景，可以把体验延长到一小时，但核心的过瘾段落仍建议保持在四十五分钟以内。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comment -->
+  <section id="talk" aria-labelledby="talkTitle">
+    <div class="container">
+      <div class="split" style="align-items:start;">
+        <div class="comment">
+          <h3 id="talkTitle">拔萝卜现场记录</h3>
+          <p style="font-size:.92rem;color:var(--ink-soft);">这里收集体验者的真实感受与细节补充，欢迎留下你的四十五分钟。</p>
+          <div id="commentList">
+            <div class="cm-item"><strong>林间小路</strong>：第一次拔的时候只捏了叶子，萝卜纹丝不动。后来手掌贴住叶柄基部轻轻一晃，整棵就出来了，那一下真的很过瘾。</div>
+            <div class="cm-item"><strong>周末带娃团</strong>：孩子负责找叶肩露头的，我负责提。45分钟下来她比我还兴奋，回家路上一直数篮子里的萝卜。</div>
+            <div class="cm-item"><strong>阿青</strong>：建议带块小毛巾，拍掉手上的泥很有用。萝卜别急着洗，回家放两天再吃更甜一点。</div>
+          </div>
+          <form class="comment-form" id="commentForm">
+            <input type="text" id="cmName" placeholder="你的昵称" maxlength="20" required aria-label="昵称">
+            <textarea id="cmText" rows="3" placeholder="分享你的拔萝卜细节，比如手感、时间安排或装备建议" maxlength="200" required aria-label="留言内容"></textarea>
+            <button type="submit">发布留言</button>
+          </form>
+        </div>
+        <div>
+          <h3 style="color:var(--brand-deep);font-size:1.15rem;margin-bottom:.8rem;">延伸玩法，让四十五分钟更有回味</h3>
+          <p style="color:var(--ink-soft);margin-bottom:1rem;">拔完萝卜不要急着走。用剩下的时间做几件小事，整段田园记忆会更立体：把萝卜叶交给场地做堆肥，挑一颗形状特别的萝卜拍照留念，或者和孩子一起给今天的收成写个小标签。</p>
+          <p style="color:var(--ink-soft);margin-bottom:1.2rem;">如果时间允许，还可以在农场周边走走。田埂边的风、远处的树林和刚洗过的手，都是45分钟过瘾拨萝卜之外的附加收获。把这些细节记下来，下次安排就能更从容。</p>
+          <div style="display:flex;flex-wrap:wrap;gap:.7rem;">
+            <button class="btn btn-primary" type="button" id="copyBtn">复制本页链接</button>
+            <button class="btn" type="button" id="shareBtn" style="border-color:var(--brand);color:var(--brand-deep);background:#fff;">分享提示</button>
+            <button class="btn" type="button" id="submitBtn" style="border-color:var(--accent);color:#b3591a;background:#fff;">投稿入口</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <h4>45分钟过瘾拨萝卜</h4>
+        <p>一个围绕田园拔萝卜体验的内容页，讲清时间节奏、装备选择和现场手感，帮助你把一次短途农事安排得尽兴又轻松。</p>
+      </div>
+      <div>
+        <h4>页内导航</h4>
+        <ul>
+          <li><a href="#why">为何过瘾</a></li>
+          <li><a href="#plan">45分钟节奏</a></li>
+          <li><a href="#tools">装备清单</a></li>
+          <li><a href="#plot">地块与品种</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>温馨提示</h4>
+        <p>进田前留意天气与土壤干湿，量力而行，拔萝卜时注意腰背与手腕。收获的萝卜请妥善带走，让田垄保持整洁。</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 45分钟过瘾拨萝卜 · 田园体验内容整理</span>
+      <span>愿每一次弯腰，都换来一棵扎实的萝卜</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="back-top" id="backTop" aria-label="回到顶部">↑</button>
+
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="close-x" id="modalClose" aria-label="关闭">×</button>
+    <h3 id="modalTitle">投稿入口</h3>
+    <p>把你的拔萝卜现场细节写下来，我们会整理进田园记录。</p>
+    <form id="submitForm">
+      <label for="subName">昵称</label>
+      <input id="subName" type="text" maxlength="20" placeholder="怎么称呼你" required>
+      <label for="subType">内容类型</label>
+      <select id="subType">
+        <option>体验记录</option>
+        <option>装备建议</option>
+        <option>亲子玩法</option>
+        <option>品种观察</option>
+      </select>
+      <label for="subBody">内容摘要</label>
+      <textarea id="subBody" rows="3" maxlength="160" placeholder="一句话说清你的投稿内容" required></textarea>
+      <p class="form-hint" id="subHint">请填写完整信息后再提交。</p>
+      <div class="modal-actions">
+        <button class="btn-plain" type="button" id="subCancel">再想想</button>
+        <button class="btn-solid" type="submit">提交</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '收起' : '菜单';
+  });
+  navLinks.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '菜单';
+    }
+  });
+
+  /* 装备卡片：标签筛选 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#chipGroup .chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#toolGrid .tool-card'));
+  var emptyTip = document.getElementById('emptyTip');
+  var searchInput = document.getElementById('toolSearch');
+  var currentCat = 'all';
+
+  function applyFilter(){
+    var kw = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var okCat = (currentCat === 'all') || card.getAttribute('data-cat') === currentCat;
+      var hay = (card.getAttribute('data-keywords') + ' ' + card.textContent).toLowerCase();
+      var okKw = !kw || hay.indexOf(kw) !== -1;
+      var show = okCat && okKw;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyTip.style.display = visible ? 'none' : 'block';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); c.setAttribute('aria-pressed','false'); });
+      chip.classList.add('active');
+      chip.setAttribute('aria-pressed','true');
+      currentCat = chip.getAttribute('data-cat');
+      applyFilter();
+    });
+  });
+
+  document.getElementById('toolSearchBtn').addEventListener('click', function(){
+    applyFilter();
+    showToast(searchInput.value.trim() ? '已按关键词筛选装备' : '已显示全部装备');
+  });
+  searchInput.addEventListener('input', applyFilter);
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); applyFilter(); }
+  });
+
+  /* 点赞 / 收藏 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var numEl = btn.querySelector('.like-num');
+      var n = parseInt(numEl.textContent, 10);
+      var liked = btn.classList.toggle('liked');
+      numEl.textContent = liked ? (n + 1) : (n - 1);
+      btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      showToast(liked ? '已点赞这件装备' : '已取消点赞');
+    });
+  });
+  document.querySelectorAll('.fav-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var faved = btn.classList.toggle('faved');
+      btn.setAttribute('aria-pressed', faved ? 'true' : 'false');
+      btn.textContent = faved ? '已收藏' : '收藏';
+      showToast(faved ? '已加入我的装备收藏' : '已取消收藏');
+    });
+  });
+
+  /* FAQ 展开折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* 评论 */
+  document.getElementById('commentForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('cmName').value.trim();
+    var text = document.getElementById('cmText').value.trim();
+    if(!name || !text){
+      showToast('昵称和留言都要填写');
+      return;
+    }
+    var wrap = document.createElement('div');
+    wrap.className = 'cm-item';
+    var strong = document.createElement('strong');
+    strong.textContent = name;
+    wrap.appendChild(strong);
+    wrap.appendChild(document.createTextNode('：' + text));
+    var list = document.getElementById('commentList');
+    list.insertBefore(wrap, list.firstChild);
+    document.getElementById('commentForm').reset();
+    showToast('留言已发布，感谢分享');
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var url = window.location.href;
+    function done(){ showToast('本页链接已复制'); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done, function(){ showToast('复制失败，可手动复制地址栏'); });
+    }else{
+      var tmp = document.createElement('textarea');
+      tmp.value = url;
+      document.body.appendChild(tmp);
+      tmp.select();
+      try{ document.execCommand('copy'); done(); }
+      catch(err){ showToast('复制失败，可手动复制地址栏'); }
+      document.body.removeChild(tmp);
+    }
+  });
+
+  /* 分享提示 */
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    showToast('分享提示：把页面链接发给同行的人，约好同一时段进田');
+  });
+
+  /* 投稿弹窗 */
+  var modalMask = document.getElementById('modalMask');
+  var subHint = document.getElementById('subHint');
+  function openModal(){
+    modalMask.classList.add('show');
+    setTimeout(function(){ document.getElementById('subName').focus(); }, 50);
+  }
+  function closeModal(){
+    modalMask.classList.remove('show');
+    subHint.style.display = 'none';
+  }
+  document.getElementById('submitBtn').addEventListener('click', openModal);
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  document.getElementById('subCancel').addEventListener('click', closeModal);
+  modalMask.addEventListener('click', function(e){ if(e.target === modalMask) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && modalMask.classList.contains('show')) closeModal(); });
+
+  document.getElementById('submitForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var n = document.getElementById('subName').value.trim();
+    var b = document.getElementById('subBody').value.trim();
+    if(!n || !b){
+      subHint.style.display = 'block';
+      return;
+    }
+    subHint.style.display = 'none';
+    closeModal();
+    this.reset();
+    showToast('投稿已收到，整理后会展示在田园记录中');
+  });
+
+  /* 回到顶部 */
+  var backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 480){ backTop.classList.add('show'); }
+    else{ backTop.classList.remove('show'); }
+  }, {passive:true});
+  backTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "45分钟过瘾拨萝卜",
+      "url": "https://www.tianye-roots.example/",
+      "description": "围绕45分钟过瘾拨萝卜的田园体验内容页，介绍时间节奏、装备清单、地块与品种选择以及常见问题。",
+      "inLanguage": "zh-CN"
+    },
+    {
+      "@type": "Brand",
+      "name": "45分钟过瘾拨萝卜",
+      "description": "专注田园拔萝卜体验的内容与玩法整理品牌，强调四十五分钟的紧凑农事节奏。",
+      "url": "https://www.tianye-roots.example/"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "45分钟过瘾拨萝卜适合完全没经验的人吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "适合。拔萝卜的基础动作只有握、晃、提三步，现场通常有简短讲解，前十分钟用来找手感即可。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "拔出来的萝卜如何带回和保存？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "先抖掉浮土不要立刻水洗，用透气袋分装放在阴凉通风处，三五天内食用风味较好。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+</body>
+            </html>
